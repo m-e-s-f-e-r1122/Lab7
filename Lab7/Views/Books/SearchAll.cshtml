@@ -1,0 +1,58 @@
+@model book
+@{
+    ViewData["Title"] = "SearchAll";
+}
+<h1>searchall</h1>
+
+<form asp-action="SearchAll" method="post">
+    <label class="form-label">Select Catagory</label>
+    <select id="cat" class="form-select" asp-items="ViewBag.CatList">
+        <option value="">Please select</option>
+    </select>
+
+    <label class="form-label">Select Title</label>
+    <select id="ttl" name="title" class="form-select"></select>
+
+    <input type="submit" value="Show" class="btn btn-primary mt-2" />
+</form>
+
+<h4 class="mt-3">book</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-2">title</dt><dd class="col-sm-10">@Model.title</dd>
+    <dt class="col-sm-2">info</dt><dd class="col-sm-10">@Model.info</dd>
+    <dt class="col-sm-2">price</dt><dd class="col-sm-10">@Model.price</dd>
+    <dt class="col-sm-2">discount</dt><dd class="col-sm-10">@Model.discount</dd>
+    <dt class="col-sm-2">pubdate</dt><dd class="col-sm-10">@Model.pubdate.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-2">category</dt><dd class="col-sm-10">@Model.category</dd>
+    <dt class="col-sm-2">bookquantity</dt><dd class="col-sm-10">@Model.bookquantity</dd>
+    <dt class="col-sm-2">imgfile</dt><dd class="col-sm-10">@Model.imgfile</dd>
+    <dt class="col-sm-2">Pic</dt>
+    <dd class="col-sm-10">
+        @if (!string.IsNullOrEmpty(Model.imgfile))
+        {
+            <img src="~/images/@Model.imgfile" height="150" />
+        }
+    </dd>
+</dl>
+
+@section Scripts {
+    <script>
+        // Fill the title dropdown from the API when a category is selected
+        document.getElementById('cat').addEventListener('change', async function () {
+            const ttl = document.getElementById('ttl');
+            ttl.innerHTML = '';
+            if (!this.value) return;
+
+            const res = await fetch('/api/BK2/' + this.value);
+            const data = await res.json();
+
+            data.forEach(function (b) {
+                const opt = document.createElement('option');
+                opt.value = b.title;
+                opt.text = b.title;
+                ttl.add(opt);
+            });
+        });
+    </script>
+}

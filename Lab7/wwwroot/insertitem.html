@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Insert Item</title>
+</head>
+<body>
+    <p>
+        <label for="title">Title:</label>
+        <input type="text" id="title" />
+    </p>
+    <p>
+        <label for="description">Description:</label>
+        <input type="text" id="description" />
+    </p>
+    <p>
+        <label for="price">Price:</label>
+        <input type="number" id="price" />
+    </p>
+    <button onclick="insertItem()">Insert</button>
+    <p id="result"></p>
+
+    <script>
+        async function insertItem() {
+            const item = {
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                price: parseInt(document.getElementById('price').value) || 0
+            };
+            const res = await fetch('/api/BK', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(item)
+            });
+            document.getElementById('result').innerText =
+                res.ok ? 'Item inserted successfully' : 'Insert failed (' + res.status + ')';
+        }
+    </script>
+</body>
+</html>

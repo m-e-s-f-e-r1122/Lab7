@@ -1,0 +1,21 @@
+@model IEnumerable<bookorder>
+@{
+    ViewData["Title"] = "All Orders";
+}
+<h1>All Orders</h1>
+<table class="table">
+    <thead>
+        <tr><th>Id</th><th>Customer</th><th>Total</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.custname</td>
+                <td>@item.total</td>
+                <td>@item.orderdate.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>

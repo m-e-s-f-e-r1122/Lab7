@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Get Item</title>
+</head>
+<body>
+    <p>
+        <label for="title">Title:</label>
+        <input type="text" id="title" />
+    </p>
+    <p id="result"></p>
+    <button onclick="getItem()">Request</button>
+
+    <script>
+        async function getItem() {
+            const t = document.getElementById('title').value;
+            const res = await fetch('/api/BK?title=' + encodeURIComponent(t));
+            const out = document.getElementById('result');
+            if (!res.ok) { out.innerText = 'Item not found'; return; }
+            const d = await res.json();
+            out.innerText = 'Description: ' + d.description + ' and price: ' + d.price;
+        }
+    </script>
+</body>
+</html>

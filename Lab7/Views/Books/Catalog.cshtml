@@ -1,0 +1,18 @@
+@model IEnumerable<book>
+@{
+    ViewData["Title"] = "Catalog";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+<h1>Catalog</h1>
+<div class="container-fluid">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 text-center mb-3">
+                <img src="~/images/@item.imgfile" height="200" /><br />
+                <b>@item.title</b><br />
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+            </div>
+        }
+    </div>
+</div>

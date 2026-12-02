@@ -1,0 +1,22 @@
+@model book
+@{
+    ViewData["Title"] = "Details";
+}
+<h1>Details</h1>
+<h4>book</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-2">title</dt><dd class="col-sm-10">@Model.title</dd>
+    <dt class="col-sm-2">info</dt><dd class="col-sm-10">@Model.info</dd>
+    <dt class="col-sm-2">price</dt><dd class="col-sm-10">@Model.price</dd>
+    <dt class="col-sm-2">discount</dt><dd class="col-sm-10">@Model.discount</dd>
+    <dt class="col-sm-2">pubdate</dt><dd class="col-sm-10">@Model.pubdate.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-2">category</dt><dd class="col-sm-10">@Model.category</dd>
+    <dt class="col-sm-2">bookquantity</dt><dd class="col-sm-10">@Model.bookquantity</dd>
+    <dt class="col-sm-2">imgfile</dt><dd class="col-sm-10">@Model.imgfile</dd>
+    <dt class="col-sm-2">Pic</dt><dd class="col-sm-10"><img src="~/images/@Model.imgfile" height="200" /></dd>
+</dl>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

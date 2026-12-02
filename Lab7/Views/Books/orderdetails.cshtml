@@ -1,0 +1,21 @@
+@model IEnumerable<orderdetail>
+@{
+    ViewData["Title"] = "Order Details";
+}
+<h1>Order Details</h1>
+<table class="table">
+    <thead>
+        <tr><th>Id</th><th>Customer</th><th>Book Title</th><th>Quantity</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.customer</td>
+                <td>@item.booktitle</td>
+                <td>@item.quantity</td>
+            </tr>
+        }
+    </tbody>
+</table>

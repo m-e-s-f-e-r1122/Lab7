@@ -1,0 +1,30 @@
+@model book
+@{
+    ViewData["Title"] = "Create";
+}
+<h1>Create</h1>
+<h4>book</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div class="mb-3"><label asp-for="title" class="form-label"></label><input asp-for="title" class="form-control" /></div>
+            <div class="mb-3"><label asp-for="info" class="form-label"></label><input asp-for="info" class="form-control" /></div>
+            <div class="mb-3"><label asp-for="price" class="form-label"></label><input asp-for="price" class="form-control" /></div>
+            <div class="mb-3">
+                <label class="form-label">discount</label><br />
+                <input type="radio" asp-for="discount" value="yes" /> Yes &nbsp;
+                <input type="radio" asp-for="discount" value="no" checked="checked" /> No
+            </div>
+            <div class="mb-3"><label asp-for="pubdate" class="form-label"></label><input asp-for="pubdate" type="date" class="form-control" /></div>
+            <div class="mb-3">
+                <label asp-for="category" class="form-label">Category</label>
+                <select asp-for="category" class="form-control" asp-items="ViewBag.CatList"><option value="0">Please select</option></select>
+            </div>
+            <div class="mb-3"><label asp-for="bookquantity" class="form-label"></label><input asp-for="bookquantity" class="form-control" /></div>
+            <div class="mb-3"><label class="form-label">Pic</label><input type="file" name="pic" class="form-control" /></div>
+            <div class="mb-3"><input type="submit" value="Create" class="btn btn-primary" /></div>
+        </form>
+    </div>
+</div>
+<div><a asp-action="Index">Back to List</a></div>
